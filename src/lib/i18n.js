@@ -61,7 +61,6 @@ const en = {
     pause: "Pause",
     sampleSoon: "25s preview",
     watchDrop: "Watch the drop",
-    followUs: "Follow the drop",
   },
   contact: {
     title: "Contact",
@@ -130,7 +129,6 @@ const fr = {
     play: "Écouter l'extrait",
     pause: "Pause",
     watchDrop: "Regardez le morceau",
-    followUs: "Suivez le morceau",
   },
   contact: {
     title: "Contact",

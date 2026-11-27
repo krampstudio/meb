@@ -118,12 +118,7 @@
         ></iframe>
       </div>
 
-      <p
-        class="mt-12 font-display text-lg md:text-xl tracking-[0.25em] text-fg-dim uppercase"
-      >
-        {$dict.blackfriday.followUs}
-      </p>
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+      <div class="mt-12 flex flex-wrap items-center justify-center gap-3">
         {#each socials as s (s.label)}
           <SocialButton href={s.href} label={s.label} />
         {/each}
