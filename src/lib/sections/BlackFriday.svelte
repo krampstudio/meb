@@ -110,7 +110,7 @@
       <div class="mt-8 mx-auto max-w-2xl w-full aspect-video border border-line">
         <iframe
           class="w-full h-full"
-          src="https://www.youtube.com/embed/sT3uaq8gdTA"
+          src="https://www.youtube.com/embed/cx_Ru2ixLec"
           title={$dict.blackfriday.watchDrop}
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
