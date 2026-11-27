@@ -60,6 +60,8 @@ const en = {
     play: "Play sample",
     pause: "Pause",
     sampleSoon: "25s preview",
+    watchDrop: "Watch the drop",
+    followUs: "Follow the drop",
   },
   contact: {
     title: "Contact",
@@ -127,6 +129,8 @@ const fr = {
     itsToday: "C'est Black Friday. Larguez le morceau.",
     play: "Écouter l'extrait",
     pause: "Pause",
+    watchDrop: "Regardez le morceau",
+    followUs: "Suivez le morceau",
   },
   contact: {
     title: "Contact",
