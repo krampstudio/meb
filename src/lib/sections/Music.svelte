@@ -17,6 +17,7 @@
           comingSoon={item.comingSoon}
           soonLabel={$dict.music.comingSoon}
           tag={item.tag}
+          audioSrc={item.audioSrc}
         />
       {/each}
     </div>

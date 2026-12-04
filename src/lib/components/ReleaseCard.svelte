@@ -1,6 +1,35 @@
 <script>
-  /** @type {{ title: string, date?: string, tracks?: number, cta?: string, comingSoon?: boolean, soonLabel?: string, tag?: string }} */
-  let { title, date, tracks, cta, comingSoon, soonLabel, tag } = $props();
+  /** @type {{ title: string, date?: string, tracks?: number, cta?: string, comingSoon?: boolean, soonLabel?: string, tag?: string, audioSrc?: string }} */
+  let {
+    title,
+    date,
+    tracks,
+    cta,
+    comingSoon,
+    soonLabel,
+    tag,
+    audioSrc,
+  } = $props();
+
+  let playing = $state(false);
+  let audio = $state(null);
+  const hasAudio = audioSrc && audioSrc.length > 0;
+
+  function togglePlay() {
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play();
+      playing = true;
+    } else {
+      audio.pause();
+      playing = false;
+    }
+  }
+
+  function onAudioEnded() {
+    playing = false;
+    if (audio) audio.currentTime = 0;
+  }
 </script>
 
 <article class="group border border-line bg-bg-alt flex flex-col">
@@ -40,6 +69,31 @@
       >
         {soonLabel}
       </span>
+    {:else if hasAudio}
+      <button
+        onclick={togglePlay}
+        class="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-widest text-accent-cyan hover:text-fg border border-accent-cyan hover:border-fg px-3 py-1 transition-colors"
+      >
+        {#if playing}
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+            <rect x="1" y="1" width="2.5" height="8" />
+            <rect x="6.5" y="1" width="2.5" height="8" />
+          </svg>
+          <span>Pause</span>
+        {:else}
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+            <path d="M1.5 1l7 4-7 4V1z" />
+          </svg>
+          <span>{cta}</span>
+        {/if}
+      </button>
+      <audio
+        bind:this={audio}
+        src={audioSrc}
+        preload="metadata"
+        onended={onAudioEnded}
+        class="hidden"
+      ></audio>
     {:else}
       <a
         href="#"
