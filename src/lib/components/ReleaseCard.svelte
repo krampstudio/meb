@@ -54,22 +54,16 @@
       <p
         class="mt-1 font-mono text-[0.65rem] text-fg-dim uppercase tracking-widest"
       >
-        {#if comingSoon}
-          {tag ?? soonLabel}
+        {#if tag}
+          {tag}
+        {:else if comingSoon}
+          {soonLabel}
         {:else}
           {date} · {tracks} tracks
         {/if}
       </p>
     </div>
-    {#if comingSoon}
-      <span
-        class="font-mono text-[0.65rem] uppercase tracking-widest text-fg-dim border border-line px-3 py-1 cursor-not-allowed select-none"
-        aria-disabled="true"
-        title={soonLabel}
-      >
-        {soonLabel}
-      </span>
-    {:else if hasAudio}
+    {#if hasAudio}
       <button
         onclick={togglePlay}
         class="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-widest text-accent-cyan hover:text-fg border border-accent-cyan hover:border-fg px-3 py-1 transition-colors"
@@ -94,6 +88,14 @@
         onended={onAudioEnded}
         class="hidden"
       ></audio>
+    {:else if comingSoon}
+      <span
+        class="font-mono text-[0.65rem] uppercase tracking-widest text-fg-dim border border-line px-3 py-1 cursor-not-allowed select-none"
+        aria-disabled="true"
+        title={soonLabel}
+      >
+        {soonLabel}
+      </span>
     {:else}
       <a
         href="#"

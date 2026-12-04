@@ -33,7 +33,7 @@ const en = {
     cta: "Listen",
     comingSoon: "Coming soon",
     items: [
-      { title: "Le crabe - (demo)", date: "2026-10-14", tracks: 1, audioSrc: "/assets/audio/le-crabe-demo.mp3" },
+      { title: "Le crabe", tag: "version demo", audioSrc: "/assets/audio/le-crabe-demo.mp3" },
     ],
   },
   shows: {
@@ -103,7 +103,7 @@ const fr = {
     cta: "Écouter",
     comingSoon: "Bientôt disponible",
     items: [
-      { title: "Le crabe - (demo)", date: "2026-10-14", tracks: 1, audioSrc: "/assets/audio/le-crabe-demo.mp3" },
+      { title: "Le crabe", tag: "version démo", audioSrc: "/assets/audio/le-crabe-demo.mp3" },
     ],
   },
   shows: {
